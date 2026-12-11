@@ -1,3 +1,4 @@
 # Build tools for the JupyterLite site (lite/build.sh). Pinned so the site rebuilds the same way.
 jupyterlite-core==0.8.8
 jupyterlite-pyodide-kernel==0.8.8
+jupyter-server>=2,<3   # needed to index the notebooks and data as site contents
