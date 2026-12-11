@@ -2,10 +2,28 @@ $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
   title: FX Cart-Tanneur Docs
   structure:
-    - type: space
-      key: prism-17
+    - type: section
+      key: section-home
+      title: Home
+      path: home
+      default: true
+      children:
+        - type: space
+          key: space-home
+          title: Home
+          path: home
+          default: true
+          content:
+            directory: ./hub
+    - type: section
+      key: section-prism-17
       title: Prism-17
       path: prism-17
-      default: true
-      content:
-        directory: ./
+      children:
+        - type: space
+          key: prism-17
+          title: Prism-17
+          path: docs
+          default: true
+          content:
+            directory: ./
