@@ -3,19 +3,19 @@
   "release": {
     "comment_text": "",
     "digests": {
-      "md5": "7abaa4d44ce658a17176575e3513e166",
-      "sha256": "67352ed9f5c1dc7c00499e18884cbad0bff60145f017547ab881f8ccd4d95d9f"
+      "md5": "0899f74708c5c859be72d065de5f7b0e",
+      "sha256": "a3c824c4c05ffb2a41840a843c9456d88ef33f575bfdfbfdb4e6a33a50fb6155"
     },
     "downloads": -1,
     "filename": "prism17-0.1.0-py3-none-any.whl",
     "has_sig": false,
-    "md5_digest": "7abaa4d44ce658a17176575e3513e166",
+    "md5_digest": "0899f74708c5c859be72d065de5f7b0e",
     "packagetype": "bdist_wheel",
     "python_version": "py3",
     "requires_python": ">=3.11",
-    "size": 39504,
-    "upload_time": "2026-12-11T12:18:22.727602Z",
-    "upload_time_iso_8601": "2026-12-11T12:18:22.727602Z",
+    "size": 40127,
+    "upload_time": "2026-12-11T12:36:59.471891Z",
+    "upload_time_iso_8601": "2026-12-11T12:36:59.471891Z",
     "url": "./prism17-0.1.0-py3-none-any.whl",
     "yanked": false,
     "yanked_reason": null
