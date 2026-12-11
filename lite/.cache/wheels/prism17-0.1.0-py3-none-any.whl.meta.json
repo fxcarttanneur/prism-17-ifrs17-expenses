@@ -1,0 +1,24 @@
+{
+  "name": "prism17",
+  "release": {
+    "comment_text": "",
+    "digests": {
+      "md5": "7abaa4d44ce658a17176575e3513e166",
+      "sha256": "67352ed9f5c1dc7c00499e18884cbad0bff60145f017547ab881f8ccd4d95d9f"
+    },
+    "downloads": -1,
+    "filename": "prism17-0.1.0-py3-none-any.whl",
+    "has_sig": false,
+    "md5_digest": "7abaa4d44ce658a17176575e3513e166",
+    "packagetype": "bdist_wheel",
+    "python_version": "py3",
+    "requires_python": ">=3.11",
+    "size": 39504,
+    "upload_time": "2026-12-11T12:18:22.727602Z",
+    "upload_time_iso_8601": "2026-12-11T12:18:22.727602Z",
+    "url": "./prism17-0.1.0-py3-none-any.whl",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "version": "0.1.0"
+}
