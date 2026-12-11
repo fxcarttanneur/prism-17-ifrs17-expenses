@@ -1,0 +1,33 @@
+{
+  "generator": "prism17.data_generator",
+  "version": "0.1.0",
+  "year": 2026,
+  "seed": 17,
+  "currency": "CHF",
+  "files": {
+    "cost_centers.csv": {
+      "sha256": "6a8f87fd5ab7f03f760cbb69a6ecbeaa9a3f21dc7fe46507f2548e54e6b658e2",
+      "rows": 12
+    },
+    "portfolio.csv": {
+      "sha256": "3a116cb0e9d32fd689b70db50ce6b9caf2050ea45318dbf86af7b1ab1d1995ba",
+      "rows": 384
+    },
+    "plan.csv": {
+      "sha256": "34ffcb324effab34c5f2be2901f4c29bc1c4997b8f2798f26f27eeb6e4edbfa3",
+      "rows": 144
+    },
+    "gl_trial_balance.csv": {
+      "sha256": "302cdb1d9a2b3c4a671edc9a8da4a15bc4d06db4903665754ac0519c881b2331",
+      "rows": 1506
+    },
+    "support_drivers.csv": {
+      "sha256": "27d2b6c4e311d65d3a9a357b836202ee29a2d0c1027a61846a795458b83e3823",
+      "rows": 252
+    },
+    "attribution_keys.csv": {
+      "sha256": "ccd0b0cefc7b172ec7efe09e8efc469b75699c15ecb7ae8735a5d595569edeb8",
+      "rows": 12
+    }
+  }
+}

@@ -1,0 +1,13 @@
+cost_center,name,tier,role,gl_account,default_bucket
+UW,Underwriting,T1,operational,6100,attributable_acquisition
+ACQCOM,Acquisition Commissions,T1,operational,6500,attributable_acquisition
+CLM,Claims,T1,operational,6100,attributable_maintenance
+POLADM,Policy Administration,T1,operational,6100,attributable_maintenance
+MNA,M&A and Group Strategy,T2,operational,6400,non_attributable
+IR,Investor Relations,T2,operational,6400,non_attributable
+BRAND,Group Branding,T2,operational,6700,non_attributable
+ITC,IT Cloud Infrastructure,T3,operational,6200,
+ACT,Actuarial & Risk,T3,operational,6100,
+LEG,Legal & Compliance,T3,operational,6400,
+FAC,Facilities,T3,support,6300,
+HR,Human Resources,T3,support,6100,

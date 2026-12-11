@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prism17"
+version = "0.1.0"
+description = "IFRS 17 expense attribution, allocation, controls and AI-governed monthly close for life insurers"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pandas>=2.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["prism17*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
