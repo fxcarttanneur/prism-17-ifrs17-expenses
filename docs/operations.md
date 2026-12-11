@@ -15,7 +15,10 @@ The close refuses to run for a month that already has a pack in `closes/` or an 
 
 ## Repository settings for the review gate
 
-- Protect `main` and make `review-gate / decisions-complete` a required status check.
+- Do not make `decisions-complete` a required status check on all of `main`: the gate runs
+  only on pull requests that change a `decisions.json`, so other pull requests would wait
+  for it forever, and `lock_close.yml` pushes the lock commit to `main` directly. A merge
+  with pending decisions is still caught: the lock refuses it and the run fails.
 - Add a secret `PRISM17_PR_TOKEN` (fine-grained token or GitHub App token with contents and
   pull-requests write). A pull request opened with the default `GITHUB_TOKEN` does not start
   other workflows, so without it the gate only runs once a person pushes to the branch.
