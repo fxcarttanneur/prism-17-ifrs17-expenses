@@ -25,7 +25,7 @@ audit questions sit.
 
 ## Links
 
-* **This site:** [https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/)
+* **This site:** [https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17)
 * **Source code:** [github.com/fxcarttanneur/prism-17-ifrs17-expenses](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses)
 * **Run the notebooks in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
 * **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978)

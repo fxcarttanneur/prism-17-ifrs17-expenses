@@ -1,6 +1,6 @@
 # Prism-17: IFRS 17 expense attribution for life insurers
 
-[![Docs on GitBook](https://img.shields.io/badge/docs-GitBook-blue?logo=gitbook)](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/)
+[![Docs on GitBook](https://img.shields.io/badge/docs-GitBook-blue?logo=gitbook)](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17)
 [![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25092978.svg)](https://doi.org/10.5281/zenodo.25092978)
 [![Tests](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml/badge.svg)](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml)
@@ -175,8 +175,8 @@ Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secr
 
 ## Documentation
 
-The documentation is published as a site on GitBook: **[https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/)**.
-New here? Start with [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/getting-started), which takes you from nothing to
+The documentation is published as a site on GitBook: **[https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17)**.
+New here? Start with [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17/getting-started), which takes you from nothing to
 a locked monthly close, in the browser or locally. The same pages are in [`docs/`](docs/).
 
 - [Methodology](docs/methodology.md): the maths behind every number
