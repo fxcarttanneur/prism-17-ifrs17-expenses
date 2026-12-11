@@ -176,6 +176,8 @@ Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secr
 - [Operations](docs/operations.md): schedule, real data, Airflow / Dagster, measuring the manual baseline
 - [Case study results](docs/case_study/RESULTS.md): the Q1-Q4 2026 run used in the white paper
   (`python case_study/run_case_study.py`, needs `matplotlib`)
+- [White paper, SSRN working draft](docs/paper/prism17_ssrn_draft.md): exported from the
+  working copy; IFRS 17 paragraph references checked against the IFRS Foundation text
 
 ## Roadmap
 
@@ -183,7 +185,7 @@ Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secr
 2. ✅ Matrix step-down allocator, conservative fallback, penny-exact reconciliation,
    drift and staleness alerts, three-way A/E variance, rolling forecast
 3. ✅ AI review agent (offline rules by default, Claude optional) and monthly GitHub Actions close
-4. ✅ Methodology and audit documentation, Q1-Q4 case study
+4. ✅ Methodology and audit documentation, Q1-Q4 case study; SSRN white paper in draft
 5. ✅ Notebooks that run in the browser (JupyterLite), published on GitHub Pages
 
 ## Licence
