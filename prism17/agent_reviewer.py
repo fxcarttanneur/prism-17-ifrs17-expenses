@@ -115,7 +115,13 @@ def triage_offline(exc: dict, gl: pd.DataFrame, register: pd.DataFrame) -> Propo
     # 1. a mapping a controller already approved for the same centre, vendor and text
     hit = register[(register["cost_center"] == exc["cost_center"]) & (register["vendor"] == exc["vendor"])
                    & (register["description"].str.lower() == exc["description"].lower())]
-    if len(hit):
+    if len(hit) and is_vague(exc["description"]):
+        # A vague text ("Misc", an invoice number) does not show that this posting is like the
+        # approved one: record the precedent as evidence, but do not rely on it.
+        last = hit.iloc[-1]
+        base["evidence"].append(f"precedent: {last['approved_by']} approved {exc['vendor']} / "
+                                f"'{exc['description']}' as {last['decision']} for {last['month']}")
+    elif len(hit):
         last = hit.iloc[-1]
         return _finish(Proposal(**base, proposed=last["decision"], confidence=0.95, source="register",
                                 rationale=f"Same vendor and description approved as {last['decision']} by "
@@ -143,7 +149,7 @@ def triage_offline(exc: dict, gl: pd.DataFrame, register: pd.DataFrame) -> Propo
                               "default and ask the cost-centre owner for the invoice."))
             conf = round(min(0.9, 0.4 + 0.5 * share), 2)
             return _finish(Proposal(
-                **{**base, "evidence": votes[best][:5]}, proposed=best, confidence=conf, source="vendor_history",
+                **{**base, "evidence": base["evidence"] + votes[best][:5]}, proposed=best, confidence=conf, source="vendor_history",
                 rationale=f"{len(votes[best])} of {n} clearly described postings from {exc['vendor']} in "
                           f"{CC_BY_CODE[exc['cost_center']].name} were {best.replace('_', ' ')}: {why[best]}."))
 
@@ -233,12 +239,29 @@ def triage_claude(exceptions: list[dict], offline: list[Proposal], facts: dict, 
     return out, commentary if figures_are_grounded(commentary, facts) else ""
 
 
+_NUMBER = re.compile(r"(?<![\w.])\d[\d,']*(?:\.\d+)?")
+
+
+def _numbers(text: str) -> set[Decimal]:
+    out = set()
+    for token in _NUMBER.findall(text):
+        try:
+            out.add(Decimal(token.replace(",", "").replace("'", "")))
+        except Exception:
+            pass
+    return out
+
+
 def figures_are_grounded(text: str, facts: dict) -> bool:
-    """True if every figure of 4+ digits in ``text`` appears in the facts (commas ignored)."""
-    haystack = json.dumps(facts).replace(",", "")
-    for token in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
-        digits = token.replace(",", "")
-        if len(digits.replace(".", "")) >= 4 and digits not in haystack:
+    """True if every figure in ``text`` with 4 or more digits equals a number in the facts.
+
+    Numbers are compared as whole values (``2345`` does not match ``12345.67``); amounts may be
+    rounded to whole francs. Shorter figures (percentages, "3.2m") are not checked.
+    """
+    known = _numbers(json.dumps(facts))
+    known |= {k.quantize(Decimal("1")) for k in known}
+    for value in _numbers(text):
+        if len(str(abs(value)).replace(".", "").lstrip("0")) >= 4 and value not in known:
             return False
     return True
 
@@ -330,7 +353,8 @@ def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Pat
     if mode == "claude":
         try:
             proposals, commentary = triage_claude(exceptions, proposals, facts, client)
-            used = "claude"
+            n_claude = sum(p.source == "claude" for p in proposals)
+            used = f"claude ({n_claude} of {len(proposals)} proposals)" if proposals else "claude"
         except Exception as err:  # network, auth, refusal, malformed JSON: stay offline
             commentary, used = "", f"offline (Claude unavailable: {type(err).__name__})"
 

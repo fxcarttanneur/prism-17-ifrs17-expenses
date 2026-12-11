@@ -24,11 +24,27 @@ jobs:
         run: |
           git config user.name "prism17-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in $(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'closes/*/review/decisions.json'); do
+          failed=""
+          for f in $(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- 'closes/*/review/decisions.json'); do
             pack=$(dirname "$(dirname "$f")"); M=$(basename "$pack")
+            if [ -f "$pack/final/lock_manifest.json" ]; then
+              echo "::warning::$M is already locked; its decisions.json changed after the lock and was ignored"
+              continue
+            fi
             data=$(bash scripts/resolve_data.sh "${M:0:4}")
-            python -m prism17.lock --pack "$pack" --data "$data"
-            git add "$pack/final" governance/approved_mappings.csv
-            git commit -m "Lock $M: final CSM input"
+            if python -m prism17.lock --pack "$pack" --data "$data"; then
+              git add "$pack/final" governance/approved_mappings.csv
+              git diff --cached --quiet || git commit -m "Lock $M: final CSM input"
+            else
+              echo "::error::lock refused for $M"
+              failed="$failed $M"
+            fi
           done
-          git push origin main
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            sleep $((attempt * 5))
+          done
+          if [ -n "$failed" ]; then
+            echo "Months not locked:$failed"
+            exit 1
+          fi

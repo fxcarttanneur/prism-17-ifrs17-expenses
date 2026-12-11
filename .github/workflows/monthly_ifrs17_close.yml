@@ -46,6 +46,14 @@ jobs:
           M="${REQUESTED_MONTH:-$(python -m prism17.calendar_utils --previous-month)}"
           [[ "$M" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]] || { echo "bad month: $M"; exit 1; }
           bash scripts/resolve_data.sh "${M:0:4}" > data_dir.txt
+          if [ -e "closes/$M" ]; then
+            echo "::error::closes/$M already exists on main (closed or locked). Delete it in a reviewed PR to re-close."
+            exit 1
+          fi
+          if git ls-remote --exit-code --heads origin "close/$M" >/dev/null; then
+            echo "::error::branch close/$M already exists: finish or close that review first"
+            exit 1
+          fi
           echo "month=$M" >> "$GITHUB_OUTPUT"
           echo "data=$(cat data_dir.txt)" >> "$GITHUB_OUTPUT"
 
@@ -69,7 +77,10 @@ jobs:
       - name: Open review pull request
         if: steps.gate.outputs.go == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # A pull request opened with GITHUB_TOKEN does not trigger other workflows, so the
+          # review gate would not run on it. Set PRISM17_PR_TOKEN (fine-grained PAT or GitHub
+          # App token with contents and pull-requests write) for the gate to run at once.
+          GH_TOKEN: ${{ secrets.PRISM17_PR_TOKEN || secrets.GITHUB_TOKEN }}
           M: ${{ steps.setup.outputs.month }}
         run: |
           git config user.name "prism17-bot"
@@ -78,6 +89,6 @@ jobs:
           git add "closes/$M"
           git commit -m "Close $M: Audit Pack and review proposals"
           git push -u origin "close/$M"
-          gh pr create --base main --head "close/$M" \
+          gh pr create --draft --base main --head "close/$M" \
             --title "IFRS 17 expense close $M: controller review" \
             --body-file "closes/$M/review/REVIEW.md"

@@ -15,6 +15,7 @@ import argparse
 import csv
 import hashlib
 import json
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,6 +46,12 @@ def read_decisions(pack: Path) -> tuple[dict[str, str], str]:
             problems.append(f"{pid}: {decision!r} is not one of {CHOICES}")
         else:
             out[pid] = decision
+    proposals_path = pack / "review" / "proposals.json"
+    if proposals_path.exists():
+        expected = {q["posting_id"] for q in json.loads(proposals_path.read_text())}
+        given = set(d.get("decisions", {}))
+        problems += [f"{pid} has no decision" for pid in sorted(expected - given)]
+        problems += [f"{pid} is not one of this month's exceptions" for pid in sorted(given - expected)]
     if problems:
         raise LockError("; ".join(problems))
     return out, approver
@@ -58,7 +65,12 @@ def lock(pack: Path, data_dir: Path, register: Path) -> dict:
     month = json.loads((pack / "run_manifest.json").read_text())["month"]
     overrides = {pid: d for pid, d in decisions.items() if d != Bucket.NON_ATTR.value}
 
+    reviewed = json.loads((pack / "run_manifest.json").read_text())
     manifest = close_month(data_dir, month, pack.parent, overrides=overrides, folder=final)
+    if manifest["input_manifest_sha256"] != reviewed["input_manifest_sha256"]:
+        shutil.rmtree(final)
+        raise LockError("input data differ from the data the controller reviewed "
+                        f"(input manifest {manifest['input_manifest_sha256']} vs {reviewed['input_manifest_sha256']})")
     (final / "csm_input.csv").write_bytes((final / "groups_of_contracts.csv").read_bytes())
 
     proposals = {p["posting_id"]: p for p in json.loads((pack / "review" / "proposals.json").read_text())}
@@ -107,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     try:
         m = lock(args.pack, args.data, args.register)
-    except (LockError, ReconciliationError) as e:
+    except (LockError, ReconciliationError, ValueError) as e:
         print(f"LOCK REFUSED: {e}", file=sys.stderr)
         return 2
     print(json.dumps({k: m[k] for k in ("month", "approved_by", "reclassified", "bucket_totals")}, indent=2))
