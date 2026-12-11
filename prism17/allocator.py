@@ -167,10 +167,21 @@ def allocate_month(
     portfolio: pd.DataFrame,
     month: str,
     apply_fallback: bool = True,
+    overrides: dict[str, str] | None = None,
 ) -> AllocationResult:
     """Allocate one month's postings. ``gl``, ``drivers`` and ``portfolio`` may hold
-    several months; only ``month`` is used. ``keys`` maps hybrid centre -> bucket shares."""
+    several months; only ``month`` is used. ``keys`` maps hybrid centre -> bucket shares.
+
+    ``overrides`` holds reclassifications a human controller approved, by posting id:
+    a bucket value, or ``"apply_key"`` to split the posting with the centre's key.
+    Only postings that the fallback rule caught can be overridden."""
+    overrides = overrides or {}
     gl_m = gl[gl["month"] == month]
+    eligible = {r.posting_id for r in gl_m.itertuples(index=False)
+                if r.cost_center in HYBRID_OPERATIONAL and is_vague(r.description)}
+    not_eligible = sorted(set(overrides) - eligible)
+    if not_eligible:
+        raise ValueError(f"overrides allowed only for postings caught by the fallback rule: {not_eligible}")
     drv_m = drivers[drivers["month"] == month]
     pf_m = portfolio[portfolio["month"] == month]
 
@@ -191,6 +202,12 @@ def allocate_month(
             book(r.posting_id, cc.code, cc.default_bucket, amt, f"direct_{cc.tier.value}")
         elif cc.role is Role.SUPPORT:
             support_cost[cc.code] += amt
+        elif r.posting_id in overrides:
+            decision = overrides[r.posting_id]
+            if decision == "apply_key":
+                keyed_pool[cc.code].append((r.posting_id, amt))
+            else:
+                book(r.posting_id, cc.code, Bucket(decision), amt, "hitl_approved_reclassification")
         elif apply_fallback and is_vague(r.description):
             book(r.posting_id, cc.code, Bucket.NON_ATTR, amt, "fallback_vague_description")
             exceptions.append({

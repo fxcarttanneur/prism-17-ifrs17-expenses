@@ -50,7 +50,10 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None) -> dict:
+def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None,
+                overrides: dict[str, str] | None = None, folder: Path | None = None) -> dict:
+    """Close one month. ``overrides`` are approved reclassifications (see prism17.lock);
+    ``folder`` overrides where the Audit Pack is written (default ``out_dir/<month>``)."""
     inputs = inputs or load_inputs(data_dir)
     validate_inputs(inputs, month)
 
@@ -64,7 +67,7 @@ def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None) -> dict:
         if not (m.startswith(str(year)) and m <= month):
             continue
         ka = keys_as_shares(keys_for_month(inputs.attribution_keys, m))
-        res, var = run_ae(inputs, ka, pk, m)
+        res, var = run_ae(inputs, ka, pk, m, overrides if m == month else None)
         history.append(var)
         if m == month:
             result = res
@@ -79,7 +82,7 @@ def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None) -> dict:
 
     forecast = rolling_forecast(variance_hist, month)
 
-    folder = out_dir / month
+    folder = folder or (out_dir / month)
     folder.mkdir(parents=True, exist_ok=True)
     _write_csv(result.ledger, folder / "allocation_ledger.csv")
     _write_csv(result.bucket_by_cc, folder / "bucket_by_cost_center.csv")
@@ -102,6 +105,7 @@ def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None) -> dict:
         "bucket_totals": totals,
         "n_postings": result.meta["n_postings"],
         "n_exceptions": len(result.exceptions),
+        "n_approved_reclassifications": len(overrides or {}),
         "exceptions_amount": str(sum((Decimal(e["amount"]) for e in result.exceptions), Decimal("0.00"))),
         "alerts": [f"{a.control}:{a.subject}" for a in alerts],
         "input_manifest_sha256": _sha256(input_manifest) if input_manifest and input_manifest.exists() else None,

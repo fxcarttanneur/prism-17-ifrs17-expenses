@@ -1,0 +1,20 @@
+# Blocks merging a close PR until every proposal has a decision and an approver.
+name: review-gate
+on:
+  pull_request:
+    paths: ["closes/*/review/decisions.json"]
+jobs:
+  decisions-complete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: |
+          status=0
+          for f in closes/*/review/decisions.json; do
+            python -m prism17.lock --check --pack "$(dirname "$(dirname "$f")")" || status=1
+          done
+          exit $status

@@ -1,0 +1,34 @@
+# After a controller merges a close PR: apply the decisions, re-run every control
+# and commit the final CSM input and lock manifest to main.
+name: lock-close
+on:
+  push:
+    branches: [main]
+    paths: ["closes/*/review/decisions.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Lock every month whose decisions changed
+        run: |
+          git config user.name "prism17-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in $(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'closes/*/review/decisions.json'); do
+            pack=$(dirname "$(dirname "$f")"); M=$(basename "$pack")
+            data=$(bash scripts/resolve_data.sh "${M:0:4}")
+            python -m prism17.lock --pack "$pack" --data "$data"
+            git add "$pack/final" governance/approved_mappings.csv
+            git commit -m "Lock $M: final CSM input"
+          done
+          git push origin main
