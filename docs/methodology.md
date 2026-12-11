@@ -60,7 +60,7 @@ cent rounding at each split (section 6).
 For each $h\in\mathcal{H}$, the keyed postings and the cascaded amount $c'_h$ are split
 with the key live for the month:
 
-$$y_h^{b} = \kappa_h^{b}\Bigl(\textstyle\sum_{p\in\text{keyed}(h)}x_p + c'_h\Bigr),\qquad b\in\mathcal{B}.$$
+$$y_h^{b} = \kappa_h^{b}\left(\sum_{p\in\text{keyed}(h)}x_p + c'_h\right),\qquad b\in\mathcal{B}.$$
 
 Cascaded amounts received by Tier 1 and Tier 2 centres take those centres' fixed buckets.
 The keys are inputs, owned and signed off by a named person (`schemas.validate_attribution_keys`).
