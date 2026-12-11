@@ -11,9 +11,9 @@ Margin; **non-attributable** costs go straight to P&L. Hybrid cost centres such 
 IT, Actuarial, Legal, HR and Facilities serve both, and that split is where most
 judgement, error and audit questions sit.
 
-> **Status:** steps 1-3 of 4. Synthetic data, guardrails, allocation engine, controls,
-> review agent and the monthly GitHub Actions close are in place. Documentation and the
-> white paper case study follow.
+> **Status:** working prototype on synthetic data: guardrails, allocation engine, controls,
+> review agent, human sign-off and the monthly GitHub Actions close, with documentation and
+> a reproducible Q1-Q4 case study.
 
 ## Design principle
 
@@ -148,13 +148,21 @@ To use it on your fork: allow Actions to create pull requests (Settings, Actions
 Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secret. If
 `main` is protected, let the Actions bot push or change the lock step to open a pull request.
 
+## Documentation
+
+- [Methodology](docs/methodology.md): the maths behind every number
+- [Controls and audit evidence](docs/controls_and_audit.md): control matrix and audit trail
+- [Operations](docs/operations.md): schedule, real data, Airflow / Dagster, measuring the manual baseline
+- [Case study results](docs/case_study/RESULTS.md): the Q1-Q4 2026 run used in the white paper
+  (`python case_study/run_case_study.py`, needs `matplotlib`)
+
 ## Roadmap
 
 1. ✅ Repository, synthetic data, input guardrails
 2. ✅ Matrix step-down allocator, conservative fallback, penny-exact reconciliation,
    drift and staleness alerts, three-way A/E variance, rolling forecast
 3. ✅ AI review agent (offline rules by default, Claude optional) and monthly GitHub Actions close
-4. Methodology and audit documentation, Q1-Q4 case study, SSRN white paper
+4. ✅ Methodology and audit documentation, Q1-Q4 case study; SSRN white paper in draft
 
 ## Licence
 

@@ -54,9 +54,9 @@ RULES: list[tuple[str, str, str]] = [
     (r"capital optimi|\bsst\b|solvency ii|internal model", Bucket.NON_ATTR.value,
      "capital management and regulatory capital modelling, not contract fulfilment (B66(d))"),
     (r"new business|underwrit|commission|pricing|onboarding|quote", Bucket.ATTR_ACQ.value,
-     "selling, underwriting and starting groups of contracts (B65(e), insurance acquisition cash flows)"),
+     "selling, underwriting and starting groups of contracts: insurance acquisition cash flows (B65(e))"),
     (r"policy admin|servicing|claim|reserving|ifrs 17 fcf|experience study|premium collection|policy wording|statement",
-     Bucket.ATTR_MAINT.value, "policy administration, claims handling and fulfilment (B65(f), B65(b))"),
+     Bucket.ATTR_MAINT.value, "claims handling and policy administration and maintenance (B65(f), B65(h))"),
     (r"hosting|compute|storage|licen[cs]e|software|cloud", APPLY_KEY,
      "shared infrastructure: split with the cost centre's signed-off key (B65(l))"),
 ]
