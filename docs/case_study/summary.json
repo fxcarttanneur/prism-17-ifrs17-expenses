@@ -1,0 +1,40 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "months": 12,
+  "postings": 1521,
+  "gl_total": "71731578.40",
+  "total_machine_seconds_12_cycles": 7.53,
+  "max_machine_seconds_one_cycle": 1.09,
+  "reconciliation_checks": 120,
+  "reconciliation_max_abs_diff": "0.00",
+  "exceptions": 30,
+  "exceptions_amount": "1103069.16",
+  "agent_recommended_reclassifications": 7,
+  "reclassified_amount": "193053.00",
+  "unevidenced_attributable_without_fallback": "726091.04",
+  "alerts": {
+    "2026-01": "driver_staleness:ACT",
+    "2026-02": "driver_staleness:ACT",
+    "2026-03": "driver_staleness:ACT",
+    "2026-04": "driver_staleness:ACT",
+    "2026-05": "driver_staleness:ACT; driver_staleness:LEG",
+    "2026-06": "driver_staleness:ACT; driver_staleness:LEG",
+    "2026-07": "key_drift_qoq:ACT",
+    "2026-08": "key_drift_qoq:ACT",
+    "2026-09": "key_drift_qoq:ACT",
+    "2026-12": "driver_staleness:ACT; driver_staleness:LEG"
+  },
+  "drift_sensitivity": {
+    "q3_q4_maintenance_allocation_drift": "189355.73",
+    "unit_cost_effect_per_policy_month": "0.3948",
+    "year_end_policies_in_force": 82085,
+    "illustrative_years": 12,
+    "illustrative_discount_rate": "0.02",
+    "illustrative_pv_of_future_maintenance_cost_change": "4112888",
+    "note": "Illustrative only: flat in-force, no lapses, constant unit cost. Shows the order of magnitude a 4-point key change carries into the expense assumption behind the fulfilment cash flows."
+  }
+}
