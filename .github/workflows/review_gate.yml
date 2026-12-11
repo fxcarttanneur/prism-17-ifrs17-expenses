@@ -1,7 +1,10 @@
 # Blocks merging a close PR until every proposal has a decision and an approver.
+# Make "decisions-complete" a required status check on main. It runs when the PR is
+# opened with PRISM17_PR_TOKEN, and on every push or "ready for review" by a person.
 name: review-gate
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths: ["closes/*/review/decisions.json"]
 jobs:
   decisions-complete:

@@ -23,6 +23,8 @@ def is_working_day(d: date) -> bool:
 
 
 def nth_working_day(year: int, month: int, n: int) -> date:
+    if n < 1:
+        raise ValueError("n must be 1 or more")
     d, count = date(year, month, 1), 0
     while True:
         if is_working_day(d):
@@ -46,7 +48,9 @@ def main(argv: list[str] | None = None) -> int:
     if a.previous_month:
         print(previous_month(a.today))
         return 0
-    if a.nth_working_day:
+    if a.nth_working_day is not None:
+        if a.nth_working_day < 1:
+            ap.error("--nth-working-day must be 1 or more")
         target = nth_working_day(a.today.year, a.today.month, a.nth_working_day)
         print(f"working day {a.nth_working_day} of {a.today:%Y-%m} is {target}; today is {a.today}")
         return 0 if a.today == target else 1

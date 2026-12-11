@@ -50,6 +50,15 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def locked_overrides(out_dir: Path, month: str) -> dict[str, str] | None:
+    """Reclassifications a controller approved when ``month`` was locked, if it was."""
+    lock = out_dir / month / "final" / "lock_manifest.json"
+    if not lock.exists():
+        return None
+    decisions = json.loads(lock.read_text()).get("decisions", {})
+    return {pid: d for pid, d in decisions.items() if d != Bucket.NON_ATTR.value} or None
+
+
 def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None,
                 overrides: dict[str, str] | None = None, folder: Path | None = None) -> dict:
     """Close one month. ``overrides`` are approved reclassifications (see prism17.lock);
@@ -67,7 +76,7 @@ def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None,
         if not (m.startswith(str(year)) and m <= month):
             continue
         ka = keys_as_shares(keys_for_month(inputs.attribution_keys, m))
-        res, var = run_ae(inputs, ka, pk, m, overrides if m == month else None)
+        res, var = run_ae(inputs, ka, pk, m, overrides if m == month else locked_overrides(out_dir, m))
         history.append(var)
         if m == month:
             result = res

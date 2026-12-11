@@ -10,6 +10,18 @@
 | after lock | actuarial model reads `final/csm_input.csv` and the unit-cost forecast | actuarial |
 
 A run can also be started by hand (Actions, monthly-ifrs17-close, Run workflow, month).
+The close refuses to run for a month that already has a pack in `closes/` or an open
+`close/<month>` branch, so a reviewed or locked month is never overwritten.
+
+## Repository settings for the review gate
+
+- Protect `main` and make `review-gate / decisions-complete` a required status check.
+- Add a secret `PRISM17_PR_TOKEN` (fine-grained token or GitHub App token with contents and
+  pull-requests write). A pull request opened with the default `GITHUB_TOKEN` does not start
+  other workflows, so without it the gate only runs once a person pushes to the branch.
+  The close pull request is opened as a draft either way.
+- The lock step checks that the data it re-runs on have the same input manifest as the
+  reviewed pack, that every exception has a decision and that no other posting does.
 
 ## Connecting real data
 
