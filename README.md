@@ -1,5 +1,6 @@
 # Prism-17: IFRS 17 expense attribution for life insurers
 
+[![Docs on GitBook](https://img.shields.io/badge/docs-GitBook-blue?logo=gitbook)](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/)
 [![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25092978.svg)](https://doi.org/10.5281/zenodo.25092978)
 [![Tests](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml/badge.svg)](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml)
@@ -174,8 +175,9 @@ Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secr
 
 ## Documentation
 
-New here? Start with [Getting started](docs/getting-started.md), which takes you from
-nothing to a locked monthly close, in the browser or locally.
+The documentation is published as a site on GitBook: **[https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/)**.
+New here? Start with [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/getting-started), which takes you from nothing to
+a locked monthly close, in the browser or locally. The same pages are in [`docs/`](docs/).
 
 - [Methodology](docs/methodology.md): the maths behind every number
 - [Controls and audit evidence](docs/controls_and_audit.md): control matrix and audit trail
@@ -193,8 +195,7 @@ nothing to a locked monthly close, in the browser or locally.
 3. ✅ AI review agent (offline rules by default, Claude optional) and monthly GitHub Actions close
 4. ✅ Methodology and audit documentation, Q1-Q4 case study and white paper
 5. ✅ Notebooks that run in the browser (JupyterLite), published on GitHub Pages
-
-6. ⏳ Documentation site on GitBook and archived releases with a DOI on Zenodo
+6. ✅ Documentation site on GitBook and archived releases with a DOI on Zenodo
 
 ## How to cite
 
