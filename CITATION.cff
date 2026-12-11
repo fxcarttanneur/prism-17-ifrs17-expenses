@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use Prism-17, please cite it as below."
+type: software
+title: "Prism-17: IFRS 17 expense attribution and AI-governed monthly close for life insurers"
+abstract: >-
+  An open-source Python pipeline that sorts a life insurer's general-ledger expenses into
+  IFRS 17 directly attributable and non-attributable buckets (B65-B66), allocates grey-area
+  cost centres with a two-stage step-down, reconciles to the cent, decomposes
+  actual-versus-expected expense variances and forecasts unit costs, with an AI review agent
+  whose proposals a named controller must approve before the month is locked.
+authors:
+  - family-names: Cart-Tanneur
+    given-names: Francois-Xavier
+    affiliation: Independent Consultant
+version: 0.1.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses"
+url: "https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/"
+keywords:
+  - IFRS 17
+  - expense attribution
+  - life insurance
+  - Contractual Service Margin
+  - cost allocation
+  - financial close automation
+  - AI governance
+  - human-in-the-loop
