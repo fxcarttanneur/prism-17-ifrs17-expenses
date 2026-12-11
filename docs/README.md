@@ -27,7 +27,7 @@ audit questions sit.
 
 * **Source code:** [github.com/fxcarttanneur/prism-17-ifrs17-expenses](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses)
 * **Run the notebooks in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
-* **Archived releases with a DOI:** [Zenodo](https://zenodo.org/search?q=prism-17)
+* **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978)
 * **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/issues)
 * **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))
 

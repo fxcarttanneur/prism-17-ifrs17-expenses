@@ -14,6 +14,14 @@ authors:
     affiliation: Independent Consultant
 version: 0.1.0
 date-released: 2026-12-11
+doi: 10.5281/zenodo.25092978
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25092978
+    description: Concept DOI for all versions
+  - type: doi
+    value: 10.5281/zenodo.25092979
+    description: DOI of v0.1.0
 license: MIT
 repository-code: "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses"
 url: "https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/"
