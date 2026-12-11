@@ -52,7 +52,6 @@ The grey-area problem is that B65(l) asks for a judgement the ledger cannot make
 
 The design principle that follows is asymmetric. Wrongly treating a cost as attributable changes long-duration measurement and is hard to see. Wrongly treating it as non-attributable is conservative and visible. Prism-17 therefore sends every unclear grey-area posting to profit or loss by default and requires positive, reviewable evidence to move it.
 
-
 ## 3. Mathematical formulation
 
 The engine is a sequence of exact, conservative maps from the ledger to IFRS 17 buckets and then to groups of contracts. Each stage below corresponds to one function in the code, so the paper and the implementation can be checked against each other.
@@ -65,9 +64,9 @@ Each posting is routed by the first rule that applies. Tier 1 and Tier 2 centres
 
 Let A hold the driver shares, a(s,r) = d(s,r) / Σ d(s,r'), with floor space for Facilities and FTE for HR. In step-down order a support centre never charges one that has already been cascaded, so the support-to-support block is strictly upper triangular. The support pools p and the cost received by every other centre are:
 
-```latex
+$$
 p = c_{\mathcal{S}} + A_{\mathcal{S}\mathcal{S}}^{\top} p \;\Longrightarrow\; p = \left(I - A_{\mathcal{S}\mathcal{S}}^{\top}\right)^{-1} c_{\mathcal{S}}, \qquad c'_{\mathcal{O}} = c_{\mathcal{O}} + A_{\mathcal{S}\mathcal{O}}^{\top} p
-```
+$$
 
 The inverse always exists because the matrix is unit triangular, and the code evaluates it by forward substitution. Each row of A sums to one, so the cascade conserves cost: what leaves the support layer equals the support ledger.
 
@@ -75,17 +74,17 @@ The inverse always exists because the matrix is unit triangular, and the code ev
 
 Each hybrid operational centre h has a signed-off key κ(h) on the simplex (acquisition, maintenance, non-attributable), summing to exactly 1. Its keyed postings plus its cascaded cost are split as:
 
-```latex
+$$
 y_h^{b} = \kappa_h^{b} \Big( \sum_{p \in \mathrm{keyed}(h)} x_p + c'_h \Big), \qquad b \in \{\mathrm{acq}, \mathrm{mnt}, \mathrm{non}\}
-```
+$$
 
 ### 3.4 Stage 3: unit of account
 
 Attributable acquisition cost goes to the groups being written in proportion to new business n(g), and maintenance cost goes to every group in proportion to policies in force m(g):
 
-```latex
+$$
 Y_g^{\mathrm{acq}} = Y^{\mathrm{acq}} \frac{n_g}{\sum_{g'} n_{g'}}, \qquad Y_g^{\mathrm{mnt}} = Y^{\mathrm{mnt}} \frac{m_g}{\sum_{g'} m_{g'}}
-```
+$$
 
 A group is a product, an annual cohort and a profitability group (onerous or remaining).
 
@@ -97,9 +96,9 @@ Every split of an amount T over weights w uses the largest-remainder method. The
 
 The plan is run through the same engine with the keys in force on 1 January, giving expected cost E and expected unit cost u(E) = E / V(plan), where V is new business for acquisition and policies in force for maintenance. The actual ledger is run twice: with the plan keys, giving A(pk), and with the actual keys, giving A. Then:
 
-```latex
+$$
 \underbrace{A - E}_{\text{total}} = \underbrace{(V_{\mathrm{act}} - V_{\mathrm{plan}})\,u_E}_{\text{volume}} + \underbrace{A_{pk} - E - (V_{\mathrm{act}} - V_{\mathrm{plan}})\,u_E}_{\text{unit cost}} + \underbrace{A - A_{pk}}_{\text{allocation drift}}
-```
+$$
 
 The identity holds to the cent by construction. The third term answers the question that usually ends up as an unexplained experience adjustment: how much of this month's variance comes only from changed allocation keys?
 
