@@ -11,8 +11,8 @@ Margin; **non-attributable** costs go straight to P&L. Hybrid cost centres such 
 IT, Actuarial, Legal, HR and Facilities serve both, and that split is where most
 judgement, error and audit questions sit.
 
-> **Status:** step 1 of 4. Synthetic data and input guardrails are in place.
-> The allocation engine, controls, AI review agent and monthly scheduler follow.
+> **Status:** steps 1-2 of 4. Synthetic data, guardrails, allocation engine and controls
+> are in place. The AI review agent and monthly scheduler follow.
 
 ## Design principle
 
@@ -25,8 +25,11 @@ and drafts commentary. A human approves every reclassification before the close 
 ```bash
 pip install -e ".[dev]"
 python -m prism17.data_generator --year 2026 --seed 17 --out data/synthetic
+python -m prism17.pipeline --year 2026 --out output      # or --month 2026-09
 pytest
 ```
+
+A full year closes in about four seconds. Each month writes an Audit Pack to `output/<month>/`.
 
 ## The synthetic insurer
 
@@ -77,10 +80,41 @@ The run is blocked, with every breach listed, if:
 
 All amounts and shares are parsed as `Decimal` from text, never through floats.
 
+## How the engine works (`prism17/allocator.py`)
+
+| Stage | What happens |
+|---|---|
+| 0. Classify | T1 and T2 postings take their fixed bucket. A posting in a hybrid centre with a blank or vague description ("Misc", "Adjustment", a bare invoice number) goes to **P&L by default** and is listed in `exceptions.json`. |
+| 1. Support cascade | Step-down: Facilities is spread over every other centre by m², then HR (including what it received) by FTE. |
+| 2. Attribution split | IT Cloud, Actuarial & Risk and Legal are split into acquisition, maintenance and non-attributable using the key live that month. |
+| 3. Unit of account | Acquisition cost goes to the current cohort's groups by new business; maintenance cost to every group by policies in force. |
+
+Every split rounds to the cent with the largest-remainder method, so it returns exactly what
+it was given. All arithmetic is `Decimal`; the Stage 1 matrix uses numpy with `dtype=object`.
+
+## Controls and analysis (`prism17/controls_and_forecast.py`)
+
+- **Reconciliation:** allocated total = GL total, buckets = ledger, groups of contracts =
+  attributable buckets, support cost fully cascaded. Any difference, even one cent, stops the run.
+- **Staleness:** alert when a hybrid key's study is more than 180 days old at month end.
+- **Drift:** alert when a hybrid key's attributable share rises by more than 3 points quarter on quarter.
+- **Three-way A/E variance** per attributable bucket, with the plan run through the same engine:
+
+  | Component | Formula |
+  |---|---|
+  | Volume | (actual volume - plan volume) x expected unit cost |
+  | Allocation drift | actual GL with actual keys - actual GL with plan keys |
+  | Unit cost | actual GL with plan keys - expected - volume |
+
+  The three add up to actual minus expected exactly. Volume is new business for acquisition and
+  policies in force for maintenance. Plan keys are the keys in force on 1 January.
+- **Rolling forecast:** maintenance cost per policy per month, based on the last three closed
+  months and inflated quarterly (2% a year by default), four quarters ahead.
+
 ## Roadmap
 
 1. ✅ Repository, synthetic data, input guardrails
-2. Matrix step-down allocator, conservative fallback, penny-exact reconciliation,
+2. ✅ Matrix step-down allocator, conservative fallback, penny-exact reconciliation,
    drift and staleness alerts, three-way A/E variance, rolling forecast
 3. AI review agent (offline rules by default, Claude optional) and monthly GitHub Actions close
 4. Methodology and audit documentation, Q1-Q4 case study, SSRN white paper
