@@ -1,6 +1,6 @@
 # Prism-17: Automated IFRS 17 Expense Attribution and AI-Governed Monthly Close for Life Insurers
 
-Dec 11, 2026 · Francois-Xavier Cart-Tanneur, Independent Consultant · Working draft for SSRN
+Dec 11, 2026 · Francois-Xavier Cart-Tanneur, Independent Consultant · White paper
 
 ## Abstract
 

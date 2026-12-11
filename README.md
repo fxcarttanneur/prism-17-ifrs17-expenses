@@ -1,6 +1,9 @@
 # Prism-17: IFRS 17 expense attribution for life insurers
 
 [![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
+[![DOI](https://zenodo.org/badge/1492568316.svg)](https://zenodo.org/badge/latestdoi/1492568316)
+[![Tests](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml/badge.svg)](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 Prism-17 is an open-source Python pipeline that sorts a life insurer's general-ledger
 expenses into IFRS 17 buckets, allocates grey-area overheads, runs audit controls
@@ -171,13 +174,16 @@ Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secr
 
 ## Documentation
 
+New here? Start with [Getting started](docs/getting-started.md), which takes you from
+nothing to a locked monthly close, in the browser or locally.
+
 - [Methodology](docs/methodology.md): the maths behind every number
 - [Controls and audit evidence](docs/controls_and_audit.md): control matrix and audit trail
 - [Operations](docs/operations.md): schedule, real data, Airflow / Dagster, measuring the manual baseline
 - [Case study results](docs/case_study/RESULTS.md): the Q1-Q4 2026 run used in the white paper
   (`python case_study/run_case_study.py`, needs `matplotlib`)
-- [White paper, SSRN working draft](docs/paper/prism17_ssrn_draft.md): exported from the
-  working copy; IFRS 17 paragraph references checked against the IFRS Foundation text
+- [White paper](docs/paper/prism17_white_paper.md): IFRS 17 paragraph references checked
+  against the IFRS Foundation text
 
 ## Roadmap
 
@@ -185,8 +191,21 @@ Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secr
 2. ✅ Matrix step-down allocator, conservative fallback, penny-exact reconciliation,
    drift and staleness alerts, three-way A/E variance, rolling forecast
 3. ✅ AI review agent (offline rules by default, Claude optional) and monthly GitHub Actions close
-4. ✅ Methodology and audit documentation, Q1-Q4 case study; SSRN white paper in draft
+4. ✅ Methodology and audit documentation, Q1-Q4 case study and white paper
 5. ✅ Notebooks that run in the browser (JupyterLite), published on GitHub Pages
+
+6. ⏳ Documentation site on GitBook and archived releases with a DOI on Zenodo
+
+## How to cite
+
+Each GitHub release is archived on Zenodo with a DOI (the badge above resolves to the latest
+one). Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository"
+button gives them in APA and BibTeX.
+
+## Author
+
+Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur)).
+Questions and corrections are welcome through the [issue tracker](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/issues).
 
 ## Licence
 
