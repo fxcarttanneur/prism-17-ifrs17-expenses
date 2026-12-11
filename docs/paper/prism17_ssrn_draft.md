@@ -1,6 +1,6 @@
 # Prism-17: Automated IFRS 17 Expense Attribution and AI-Governed Monthly Close for Life Insurers
 
-Dec 11, 2026 · FX · Working draft for SSRN
+Dec 11, 2026 · Francois-Xavier Cart-Tanneur, Independent Consultant · Working draft for SSRN
 
 ## Abstract
 
@@ -38,7 +38,7 @@ Three bodies of work bear on the design: writing on IFRS 17 expense attribution,
 
 ## 2. IFRS 17 accounting theory and the grey-area problem
 
-IFRS 17 measures a group of insurance contracts as the total of the fulfilment cash flows and the CSM (paragraph 32). Paragraph B65 lists the cash flows within the contract boundary. Those relevant here are insurance acquisition cash flows attributable to the portfolio to which the contract belongs (B65(e)), claims handling costs (B65(f)), policy administration and maintenance costs (B65(h)), and an allocation of fixed and variable overheads, such as accounting, human resources, IT and support, building depreciation, rent, maintenance and utilities, that are directly attributable to fulfilling insurance contracts (B65(l)). B65(l) requires those overheads to be allocated to groups of contracts using methods that are systematic and rational and that are applied consistently to all costs with similar characteristics. Paragraph B66(d) excludes cash flows relating to costs that cannot be directly attributed to the portfolio, such as some product development and training costs.
+IFRS 17 measures a group of insurance contracts as the total of the fulfilment cash flows and the CSM (paragraph 32). Paragraph B65 lists the cash flows within the contract boundary. Those relevant here are an allocation of insurance acquisition cash flows attributable to the portfolio to which the contract belongs (B65(e)), claim handling costs (B65(f)), policy administration and maintenance costs (B65(h)), and an allocation of fixed and variable overheads, such as accounting, human resources, IT and support, building depreciation, rent, maintenance and utilities, that are directly attributable to fulfilling insurance contracts (B65(l)). B65(l) requires those overheads to be allocated to groups of contracts using methods that are systematic and rational and that are applied consistently to all costs with similar characteristics. Paragraph B66(d) excludes cash flows relating to costs that cannot be directly attributed to the portfolio, such as some product development and training costs, and requires such costs to be recognised in profit or loss when incurred.
 
 The consequences differ by bucket:
 
@@ -51,8 +51,6 @@ The consequences differ by bucket:
 The grey-area problem is that B65(l) asks for a judgement the ledger cannot make by itself. An IT cloud invoice can host the policy administration system, the M&A data room or a group strategy warehouse. An actuary's month can go to reserving, which is fulfilment, or to SST capital optimisation, which is not. Insurers answer with allocation keys from time studies or system tags. The standard does not prescribe the method, but auditors test that it is systematic, rational, consistently applied, current and evidenced.
 
 The design principle that follows is asymmetric. Wrongly treating a cost as attributable changes long-duration measurement and is hard to see. Wrongly treating it as non-attributable is conservative and visible. Prism-17 therefore sends every unclear grey-area posting to profit or loss by default and requires positive, reviewable evidence to move it.
-
-*\[Note to author, delete before submission: paragraph 28A and the Appendix A definition of insurance acquisition cash flows were checked against the official text. The lettering cited for B65 and B66 could not be checked against a complete official copy and must be confirmed against the current IFRS Foundation text.\]*
 
 ## 3. Mathematical formulation
 
@@ -228,7 +226,7 @@ All code, synthetic data, tests, documentation and the case-study script are ava
 - Deloitte (2025). *Managing Expenses as part of IFRS 17 Reporting*. Deloitte Perspectives, Strategy, Risk & Transactions Advisory, April 2025. [deloitte.com](https://www.deloitte.com/content/dam/assets-zone2/uk/en/docs/services/financial-advisory/2025/uk-bma-ifrs-17-cost-allocation-final.pdf)
 - Eulerich, M., Sanatizadeh, A., Vakilzadeh, H., et al. (2024). Is it all hype? ChatGPT's performance and disruptive potential in the accounting and auditing industries. *Review of Accounting Studies*. [doi:10.1007/s11142-024-09833-9](https://doi.org/10.1007/s11142-024-09833-9)
 - IAASB (2009). *ISAE 3402: Assurance Reports on Controls at a Service Organization*. International Auditing and Assurance Standards Board.
-- IASB (2017, amended 2020). *IFRS 17 Insurance Contracts*, in particular paragraphs 28A to 28F, 32, B65, B66 and B35A to B35D, and Appendix A. International Accounting Standards Board. [ifrs.org](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs17.html)
+- IASB (2017, amended 2020 and 2021). *IFRS 17 Insurance Contracts*, in particular paragraphs 28A to 28F, 32, B65, B66 and B35A to B35D, and Appendix A. International Accounting Standards Board. [ifrs.org](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs17.html)
 - Kirk, D. (2026). *Observations on expense assumptions and scale, under IFRS and solvency measures*. Milliman, 15 April 2026. [milliman.com](https://www.milliman.com/en/insight/observations-expense-assumptions-scale-under-ifrs-solvency-measures)
 - Leese, W. R. (2013). Using Excel's Solver function to facilitate reciprocal service department cost allocations. *American Journal of Business Education*, 6(5), 551–558.
 - PCAOB (2024). *Spotlight: Staff Update on Outreach Activities Related to the Integration of Generative Artificial Intelligence in Audits and Financial Reporting*. Public Company Accounting Oversight Board staff, July 2024. [pcaobus.org](https://pcaobus.org/documents/generative-ai-spotlight.pdf)

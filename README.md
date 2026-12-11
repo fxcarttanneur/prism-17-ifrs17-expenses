@@ -177,8 +177,7 @@ Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secr
 - [Case study results](docs/case_study/RESULTS.md): the Q1-Q4 2026 run used in the white paper
   (`python case_study/run_case_study.py`, needs `matplotlib`)
 - [White paper, SSRN working draft](docs/paper/prism17_ssrn_draft.md): exported from the
-  working copy; paragraph letters for IFRS 17 B65/B66 are still to be confirmed against the
-  official text before submission
+  working copy; IFRS 17 paragraph references checked against the IFRS Foundation text
 
 ## Roadmap
 
