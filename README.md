@@ -1,5 +1,7 @@
 # Prism-17: IFRS 17 expense attribution for life insurers
 
+[![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
+
 Prism-17 is an open-source Python pipeline that sorts a life insurer's general-ledger
 expenses into IFRS 17 buckets, allocates grey-area overheads, runs audit controls
 and forecasts unit costs. It replaces the monthly Excel mapping workbook with a
@@ -34,6 +36,25 @@ pytest
 ```
 
 A full year closes in about four seconds. Each month writes an Audit Pack to `output/<month>/`.
+
+## Run in your browser
+
+[**Open the notebooks**](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb): Python runs in the page (JupyterLite and
+Pyodide), so there is nothing to install and no data leaves the browser. Four notebooks walk
+through a monthly close on the synthetic insurer:
+
+| Notebook | What it shows |
+|---|---|
+| `01_monthly_close` | guardrails (and a deliberately broken input), the four allocation stages, penny-exact reconciliation, the Audit Pack |
+| `02_controls_and_variance` | a full year of closes, staleness and drift alerts, three-way A/E variance, a what-if on the keys |
+| `03_forecast` | the rolling maintenance unit-cost forecast and its inflation assumption |
+| `04_review_agent_and_lock` | the review agent in offline mode, the controller's decisions and the lock |
+
+The agent runs offline in the browser: the Claude mode needs an API key, which does not belong
+in a public web page. The same notebooks are in [`notebooks/`](notebooks/) for a local
+Jupyter (`pip install -e ".[notebooks]"`), and CI runs them on every push. The site is rebuilt
+and published to GitHub Pages by `.github/workflows/jupyterlite.yml` on every push to `main`
+(`lite/build.sh` builds it locally).
 
 ## The synthetic insurer
 
@@ -166,6 +187,7 @@ Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secr
    drift and staleness alerts, three-way A/E variance, rolling forecast
 3. ✅ AI review agent (offline rules by default, Claude optional) and monthly GitHub Actions close
 4. ✅ Methodology and audit documentation, Q1-Q4 case study; SSRN white paper in draft
+5. ✅ Notebooks that run in the browser (JupyterLite), published on GitHub Pages
 
 ## Licence
 
