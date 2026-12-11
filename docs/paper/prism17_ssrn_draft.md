@@ -52,7 +52,6 @@ The grey-area problem is that B65(l) asks for a judgement the ledger cannot make
 
 The design principle that follows is asymmetric. Wrongly treating a cost as attributable changes long-duration measurement and is hard to see. Wrongly treating it as non-attributable is conservative and visible. Prism-17 therefore sends every unclear grey-area posting to profit or loss by default and requires positive, reviewable evidence to move it.
 
-
 ## 3. Mathematical formulation
 
 The engine is a sequence of exact, conservative maps from the ledger to IFRS 17 buckets and then to groups of contracts. Each stage below corresponds to one function in the code, so the paper and the implementation can be checked against each other.
