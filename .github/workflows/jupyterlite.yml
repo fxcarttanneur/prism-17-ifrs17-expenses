@@ -24,9 +24,16 @@ jobs:
           python-version: "3.12"
       - run: pip install -r lite/requirements.txt
       - run: lite/build.sh
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      # Same as actions/upload-pages-artifact, written out because that composite action
+      # calls actions/upload-artifact by tag, which the repo's SHA-pinning policy refuses.
+      - name: Package the site for Pages
+        run: tar --dereference --hard-dereference --directory _site -cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          path: _site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
