@@ -147,10 +147,16 @@ def ae_variance(actual: AllocationResult, actual_plan_keys: AllocationResult, ex
     return pd.DataFrame(rows)
 
 
-def run_ae(inputs, keys_actual, keys_plan, month: str) -> tuple[AllocationResult, pd.DataFrame]:
-    """Run the three engine passes A, A_pk and E for one month and decompose."""
-    actual = allocate_month(inputs.gl_trial_balance, inputs.support_drivers, keys_actual, inputs.portfolio, month)
-    actual_pk = allocate_month(inputs.gl_trial_balance, inputs.support_drivers, keys_plan, inputs.portfolio, month)
+def run_ae(inputs, keys_actual, keys_plan, month: str,
+           overrides: dict[str, str] | None = None) -> tuple[AllocationResult, pd.DataFrame]:
+    """Run the three engine passes A, A_pk and E for one month and decompose.
+
+    Approved reclassifications apply to both actual passes, so the drift component
+    still isolates the effect of the keys alone."""
+    actual = allocate_month(inputs.gl_trial_balance, inputs.support_drivers, keys_actual, inputs.portfolio, month,
+                            overrides=overrides)
+    actual_pk = allocate_month(inputs.gl_trial_balance, inputs.support_drivers, keys_plan, inputs.portfolio, month,
+                               overrides=overrides)
     expected = allocate_month(plan_as_gl(inputs.plan, month), inputs.support_drivers, keys_plan,
                               inputs.portfolio, month, apply_fallback=False)
     return actual, ae_variance(actual, actual_pk, expected, inputs.portfolio, month)

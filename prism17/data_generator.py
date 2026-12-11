@@ -119,6 +119,7 @@ DESCRIPTIONS = {
 VAGUE = [("", "Unknown vendor"), ("Misc", "Various"), ("Adjustment", "Internal"), ("Invoice 44812", "Big4 Advisory"),
          ("Various", "Various"), ("Sundry", "Unknown vendor")]
 VAGUE_PROBABILITY = 0.07
+KNOWN_VENDOR_PROBABILITY = 0.6
 
 
 @dataclass
@@ -241,10 +242,11 @@ def generate_gl(cfg: GeneratorConfig, rng: np.random.Generator, portfolio: pd.Da
 
             templates = DESCRIPTIONS[cc.code]
             for i, cents in enumerate(parts, start=1):
+                desc, vendor = templates[int(rng.integers(len(templates)))]
                 if cc.tier is Tier.HYBRID and cc.code in HYBRID_OPERATIONAL and rng.random() < VAGUE_PROBABILITY:
-                    desc, vendor = VAGUE[int(rng.integers(len(VAGUE)))]
-                else:
-                    desc, vendor = templates[int(rng.integers(len(templates)))]
+                    vague_desc, vague_vendor = VAGUE[int(rng.integers(len(VAGUE)))]
+                    # Often the vendor is still known (a bare invoice from Azure); sometimes nothing is.
+                    desc, vendor = vague_desc, (vendor if rng.random() < KNOWN_VENDOR_PROBABILITY else vague_vendor)
                 if cents < 0:
                     desc = f"Credit note - {desc}" if desc else "Credit note"
                 day = int(rng.integers(1, month_end.day + 1))

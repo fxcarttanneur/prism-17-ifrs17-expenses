@@ -11,8 +11,9 @@ Margin; **non-attributable** costs go straight to P&L. Hybrid cost centres such 
 IT, Actuarial, Legal, HR and Facilities serve both, and that split is where most
 judgement, error and audit questions sit.
 
-> **Status:** steps 1-2 of 4. Synthetic data, guardrails, allocation engine and controls
-> are in place. The AI review agent and monthly scheduler follow.
+> **Status:** steps 1-3 of 4. Synthetic data, guardrails, allocation engine, controls,
+> review agent and the monthly GitHub Actions close are in place. Documentation and the
+> white paper case study follow.
 
 ## Design principle
 
@@ -23,9 +24,12 @@ and drafts commentary. A human approves every reclassification before the close 
 ## Quick start
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev]"            # add ,agent for the optional Claude mode
 python -m prism17.data_generator --year 2026 --seed 17 --out data/synthetic
 python -m prism17.pipeline --year 2026 --out output      # or --month 2026-09
+python -m prism17.agent_reviewer --pack output/2026-07   # writes output/2026-07/review/
+# edit output/2026-07/review/decisions.json, then:
+python -m prism17.lock --pack output/2026-07             # writes output/2026-07/final/
 pytest
 ```
 
@@ -111,12 +115,45 @@ it was given. All arithmetic is `Decimal`; the Stage 1 matrix uses numpy with `d
 - **Rolling forecast:** maintenance cost per policy per month, based on the last three closed
   months and inflated quarterly (2% a year by default), four quarters ahead.
 
+## Review agent and human sign-off (`prism17/agent_reviewer.py`, `prism17/lock.py`)
+
+The agent reads the month's Audit Pack and writes `review/REVIEW.md` (executive summary,
+alerts, variance tables, proposals), `proposals.json` and `decisions.json`. It **never
+changes the books**: every decision starts as `pending`.
+
+| Mode | When | How it proposes |
+|---|---|---|
+| offline (default, free) | no API key | 1) a mapping a controller already approved for the same centre, vendor and text; 2) the vendor's clearly described postings in the same centre, classified by transparent IFRS 17.B65/B66 keyword rules; 3) otherwise keep the P&L default |
+| claude (optional) | `ANTHROPIC_API_KEY` set | the same evidence goes to Claude (`claude-opus-5-5` by default, `PRISM17_MODEL` to change) with a JSON schema; invalid answers fall back to offline per posting, and commentary quoting a figure not in the Audit Pack is dropped |
+
+The Claude API is pay-per-use, not free; a monthly review is a handful of short requests.
+
+A controller sets each `decision` and `approved_by`. `prism17.lock` refuses while anything
+is pending, re-runs the whole close with the approved reclassifications (all controls
+again, to the cent), writes `final/csm_input.csv` and `final/lock_manifest.json`, and adds
+each decision to `governance/approved_mappings.csv` so the agent can reuse it. Only
+postings caught by the fallback rule can be reclassified, and a locked month cannot be
+locked again.
+
+## Monthly schedule (`.github/workflows/`)
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `monthly_ifrs17_close.yml` | 06:00 UTC on the 3rd working day (cron on days 1-7 plus a guard), or by hand with a month | closes the previous month, runs the agent, uploads the Audit Pack, opens a pull request with `REVIEW.md` as its description |
+| `review_gate.yml` | pull request touching `decisions.json` | fails until every posting has a decision and an approver |
+| `lock_close.yml` | merge to `main` | locks the month and commits `final/` and the register |
+| `tests.yml` | every push | runs the test suite |
+
+To use it on your fork: allow Actions to create pull requests (Settings, Actions, General,
+Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secret. If
+`main` is protected, let the Actions bot push or change the lock step to open a pull request.
+
 ## Roadmap
 
 1. ✅ Repository, synthetic data, input guardrails
 2. ✅ Matrix step-down allocator, conservative fallback, penny-exact reconciliation,
    drift and staleness alerts, three-way A/E variance, rolling forecast
-3. AI review agent (offline rules by default, Claude optional) and monthly GitHub Actions close
+3. ✅ AI review agent (offline rules by default, Claude optional) and monthly GitHub Actions close
 4. Methodology and audit documentation, Q1-Q4 case study, SSRN white paper
 
 ## Licence

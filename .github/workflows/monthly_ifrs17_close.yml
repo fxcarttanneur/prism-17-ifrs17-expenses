@@ -1,0 +1,83 @@
+# Monthly IFRS 17 expense close.
+# Fires at 06:00 UTC on days 1-7; a guard lets only the 3rd working day through.
+# Produces the Audit Pack, runs the review agent and opens a pull request that a
+# controller must complete (decisions.json) and merge before the month is locked.
+# Enterprise equivalents (Airflow, Dagster) are described in docs/.
+name: monthly-ifrs17-close
+
+on:
+  schedule:
+    - cron: "0 6 1-7 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to close (YYYY-MM). Empty = previous month."
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[agent]"
+
+      - name: Gate - 3rd working day (scheduled runs only)
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || python -m prism17.calendar_utils --nth-working-day 3; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Choose month and input data
+        id: setup
+        if: steps.gate.outputs.go == 'true'
+        env:
+          REQUESTED_MONTH: ${{ inputs.month }}
+        run: |
+          M="${REQUESTED_MONTH:-$(python -m prism17.calendar_utils --previous-month)}"
+          [[ "$M" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]] || { echo "bad month: $M"; exit 1; }
+          bash scripts/resolve_data.sh "${M:0:4}" > data_dir.txt
+          echo "month=$M" >> "$GITHUB_OUTPUT"
+          echo "data=$(cat data_dir.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Close the month (validate, allocate, control, analyse)
+        if: steps.gate.outputs.go == 'true'
+        run: python -m prism17.pipeline --data "${{ steps.setup.outputs.data }}" --month "${{ steps.setup.outputs.month }}" --out closes
+
+      - name: Review agent (Claude if ANTHROPIC_API_KEY is set, offline otherwise)
+        if: steps.gate.outputs.go == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m prism17.agent_reviewer --pack "closes/${{ steps.setup.outputs.month }}" --data "${{ steps.setup.outputs.data }}"
+
+      - name: Upload Audit Pack
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-pack-${{ steps.setup.outputs.month }}
+          path: closes/${{ steps.setup.outputs.month }}
+
+      - name: Open review pull request
+        if: steps.gate.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          M: ${{ steps.setup.outputs.month }}
+        run: |
+          git config user.name "prism17-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "close/$M"
+          git add "closes/$M"
+          git commit -m "Close $M: Audit Pack and review proposals"
+          git push -u origin "close/$M"
+          gh pr create --base main --head "close/$M" \
+            --title "IFRS 17 expense close $M: controller review" \
+            --body-file "closes/$M/review/REVIEW.md"
