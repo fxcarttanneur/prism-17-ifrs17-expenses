@@ -1,7 +1,7 @@
 # Prism-17: IFRS 17 expense attribution for life insurers
 
 [![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
-[![DOI](https://zenodo.org/badge/1492568316.svg)](https://zenodo.org/badge/latestdoi/1492568316)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25092978.svg)](https://doi.org/10.5281/zenodo.25092978)
 [![Tests](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml/badge.svg)](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
@@ -198,8 +198,9 @@ nothing to a locked monthly close, in the browser or locally.
 
 ## How to cite
 
-Each GitHub release is archived on Zenodo with a DOI (the badge above resolves to the latest
-one). Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository"
+Each GitHub release is archived on Zenodo. Cite all versions with
+[10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978), or v0.1.0 alone with
+[10.5281/zenodo.25092979](https://doi.org/10.5281/zenodo.25092979). Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository"
 button gives them in APA and BibTeX.
 
 ## Author

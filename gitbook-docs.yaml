@@ -1,0 +1,11 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: FX Cart-Tanneur Docs
+  structure:
+    - type: space
+      key: prism-17
+      title: Prism-17
+      path: prism-17
+      default: true
+      content:
+        directory: ./
